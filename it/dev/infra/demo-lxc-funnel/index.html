@@ -1,0 +1,7312 @@
+
+
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        <link rel="prev" href="../proxmox/">
+      
+      
+        <link rel="next" href="../../workstation-dev/configurazione/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.8">
+    
+    
+      
+        <title>Demo pubblica (LXC + Funnel) - Zero ERP Documentation</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../../../../assets/stylesheets/modern/main.537d608f.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Vai al contenuto
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../../../.." title="Zero ERP Documentation" class="md-header__button md-logo" aria-label="Zero ERP Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigazione</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Zero ERP Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Demo pubblica (LXC + Funnel)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Passa al tema chiaro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Passa al tema chiaro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715M16 12a4 4 0 0 0-4-4M19 5l-1.256 1.256M20 12h2"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Passa al tema scuro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Passa al tema scuro" for="__palette_2" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Segui il sistema"  type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Segui il sistema" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Cerca</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Cerca">
+  <button type="button" class="md-search__button">
+    Cerca
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/Tito-it/ZeroErp" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Tito-it/ZeroErp
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../" class="md-tabs__link">
+        
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../manifesto/" class="md-tabs__link">
+          
+  
+  Visione e Filosofia
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../installazione/" class="md-tabs__link">
+          
+  
+  Installazione
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../uso/interfaccia/" class="md-tabs__link">
+          
+  
+  Usare ZeroErp
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../architettura/" class="md-tabs__link">
+          
+  
+  Architettura
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../dbzero/" class="md-tabs__link">
+          
+  
+  DB
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../backend/" class="md-tabs__link">
+          
+  
+  Backend
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../guide/soggetti-e-ruoli-anagrafici/" class="md-tabs__link">
+          
+  
+  Guide
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sicurezza-e-qualita-statica/" class="md-tabs__link">
+          
+  
+  Qualità
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../api/" class="md-tabs__link">
+          
+  
+  Sviluppatori
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+      
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../glossario/glossario-utility/" class="md-tabs__link">
+          
+  
+  Glossario
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Zero ERP Documentation" class="md-nav__button md-logo" aria-label="Zero ERP Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    Zero ERP Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Tito-it/ZeroErp" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Tito-it/ZeroErp
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Visione e Filosofia
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Visione e Filosofia
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../manifesto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Manifesto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sviluppo-concentrico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sviluppo Concentrico
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../introduzione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cos’è Zero ERP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../perche-zeroerp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Perchè Zero ERP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installazione
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Installazione
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../installazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Prerequisiti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../configurazione-iniziale/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Preparare ZeroERP all'uso
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LICENSE-AGPL3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Licenza
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Usare ZeroErp
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Usare ZeroErp
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../uso/interfaccia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  UI
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architettura
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Architettura
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architettura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architettura a colpo d'occhio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Database
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Database
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../liquibase-setup-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Liquibase Setup & Workflow
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../linee-guida-sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linee Guida SQL
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../linee-guida-trigger/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Linee Guida Trigger
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_4" id="__nav_5_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Db PostgresSQL
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_2_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Db PostgresSQL
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../postgresql/intro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Panoramica
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../postgresql/aggiornamento-versione-postgresql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Aggiornamento versione
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../postgresql/parametri-personalizzati-(GUC)/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Parametri personalizzati (GUC)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5_2_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2_4_4" id="__nav_5_2_4_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Estensioni
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="4" aria-labelledby="__nav_5_2_4_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5_2_4_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Estensioni
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../postgresql/estensioni-utilizzate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Utilizzate
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../postgresql/dblink/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  dblink
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../postgresql/pgAgent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  pgAgent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../postgresql/pgcrypto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  pgcrypto
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dbzero/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  DB
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  DB
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../dbzero/acquisti/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Schemi
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Schemi
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/anagrafiche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Anagrafiche
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/catalogo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Config
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/dbops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dbops
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/documenti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documenti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/magazzino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Magazzino
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/maintenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Maintenance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/pagamenti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pagamenti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/pratiche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pratiche
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/public/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Public
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/storico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Storico
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Script
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/shop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Shop
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ui
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/vendite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vendite
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../backend/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Backend
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Backend
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../backend/acquisti/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Aree
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_2" id="__nav_7_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Aree
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/ai-assistant/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ai Assistant
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/amm-software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Amm. Software
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/anagrafiche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Anagrafiche
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/catalogo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogo
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Core
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Config
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/contabilita/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contabilita
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/documenti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documenti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/magazzino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Magazzino
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/pagamenti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pagamenti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/pratiche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pratiche
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/storico/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Storico
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/ui/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ui
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../backend/vendite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vendite
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guide
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Come funziona ZeroErp
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Come funziona ZeroErp
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/soggetti-e-ruoli-anagrafici/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Soggetti e ruoli anagrafici
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/emittenti-fiscali/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gli emittenti fiscali
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/generazione-cliente/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generazione di un cliente
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-degli-indirizzi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione degli indirizzi
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-dei-contatti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione dei contatti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-conti-bancari/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione conti bancari
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-pratiche/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione pratiche
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-pratiche-configurazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Pratiche — Configurazione e opzioni
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-commesse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione commesse
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-delle-istanze-utility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione delle Istanze Utility
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/catasto-delle-istanze/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Il catasto delle istanze
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/distinta-dei-kit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  La distinta dei kit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/unita-di-misura/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Le unità di misura
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-magazzino/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Il magazzino
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-listini/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione listini
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-preventivi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione preventivi
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-offerte-commerciali/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione offerte commerciali
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-contratti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione contratti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-ordini/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione ordini
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-ddt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione ddt
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/fatturazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Fatturazione
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/cruscotti-fatturazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Cruscotti fatturazione (le tre lenti)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-dei-pagamenti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione dei pagamenti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/termini-di-pagamento/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Termini di pagamento
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/documenti-e-stampe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documenti e stampe
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-mail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione mail
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/integrazione-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Integrazione Ai
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/risorse-umane-e-accessi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Risorse Umane e Accessi al Software
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/configurazione-liste/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configurazione e responsività delle liste
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/configurazione-dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configurazione delle dashboard
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/configurazione-iniziale-e-aggiornamenti/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configurare il sistema senza perdere le modifiche agli aggiornamenti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/numerazione-documenti-e-codici/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sistema numerazione generico per codici e documenti
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/iva-risolutore-di-riga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Il risolutore IVA di riga
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/modello-documento-di-vendita/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Il modello del documento di vendita
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/sicurezza/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sicurezza di ZeroErp
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2" id="__nav_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Approfondimenti tecnici
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Approfondimenti tecnici
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/architettura-permessi-e-autorizzazioni/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architettura Permessi e Autorizzazioni
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/architettura-multi-face-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Architettura multi face auth
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/contratto-guc-app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Contratto GUC APP
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/tx_id_implementation_guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Implementazione Transaction ID
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/storicizzazione-tabelle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Storicizzazione Tabelle
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/audit-e-tracciabilita/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Audit e tracciabilità
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/operazioni-che-non-si-ripetono/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Le operazioni che non si ripetono (Idempotency-Key)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/automazione-db/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Automazione DB
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/presidi-e-registri-del-debito/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Presidi e registri del debito
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/sorgente-polimorfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sorgente polimorfa
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/riclassificazione-vie/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Riclassificazione vie
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/uso-di-obsoleto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Mandare in pensione una voce di catalogo (obsoleto_dal)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/configurazione-e-gestione-parametri/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configurazione e gestione parametri
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/processi-automatici-classe-e-identita/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  I lavori automatici (natura e identità)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/gestione-code-di-lavoro/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gestione code di lavoro
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/processi-pgagent-funzionali/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Processi-pgagent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/statistiche-del-planner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Statistiche del planner
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/database-che-resta-veloce/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Un database che resta veloce
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_8_2_19" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_2_19" id="__nav_8_2_19_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Log
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_8_2_19_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8_2_19">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Log
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/Messaggi-di-Errore-e-Generazione-Log/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Messaggi di Errore
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/messaggi-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Messaggi di Audit
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../guide/analisi-tracciamento-processi-e-job/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Processi e Job
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Qualità
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Qualità
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sicurezza-e-qualita-statica/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sicurezza e qualità statica (gli strumenti)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../qualita-be-fe-indicatori/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Qualità BE/FE (indicatori e lezioni)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../qualita-db-indicatori/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Qualità del database (indicatori e lezioni)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Sviluppatori
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_10">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Sviluppatori
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ricette-dove-intervenire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Ricette (dove intervenire)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trappole/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Trappole (cosa non fare)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../Policy-ricerca-e-paginazione(API-DB)/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Policy ricerca e paginazione (API/DB)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../standard-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standard delle guide (come si scrive)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_6" id="__nav_10_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Lavorare sul database
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Lavorare sul database
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tutorial/framework-automazione-db/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Tutorial: una tabella nuova nel framework di automazione
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../dbzero/tools/gen_db_docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Generatore della documentazione DB
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_7" id="__nav_10_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Frontend
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10_7">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Frontend
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../frontend/frontend-standards/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Standard frontend
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../frontend/catalogo-building-block-frontend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogo Building Block FE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_8" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_8" id="__nav_10_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Server
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_8_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_10_8">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Server
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_8_1" id="__nav_10_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Backend
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_8_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10_8_1">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Backend
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/backend-dev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Guida backend-dev
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/play-book-operativo-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Playbook operativo backend
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/servizi-zeroerp-comandi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Servizi ZeroERP (comandi)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/catalogo-building-block-backend/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Catalogo Building Block BE
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/piano-solidita-django/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Piano solidità Django
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/provisioning-db-roles/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Provisioning ruoli DB
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/gunicorn-dev-autoreload/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Gunicorn dev autoreload
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/checklist-post-upgrade/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Checklist post upgrade
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../backend/configurazione-django/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Configurazione Django
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10_8_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_8_2" id="__nav_10_8_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Database
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_8_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10_8_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Database
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../db/dbdev/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  VM dbdev (PostgreSQL)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_8_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_10_8_3" id="__nav_10_8_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Infrastruttura
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_8_3_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_10_8_3">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Infrastruttura
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../proxmox/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Proxmox
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Demo pubblica (LXC + Funnel)
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Demo pubblica (LXC + Funnel)
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-creare-il-container-proxmox" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Creare il container — PROXMOX
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pacchetti-di-base-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Pacchetti di base — DEMO
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-copiare-applicazione-e-build-backend-dev" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Copiare applicazione e build — BACKEND-DEV
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-copiare-il-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Copiare il database
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-togliere-dalla-copia-le-credenziali-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Togliere dalla copia le credenziali — DEMO
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-accendere-il-backend-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Accendere il backend — DEMO
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Accendere il backend — DEMO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Nginx
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-creare-gli-accessi-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Creare gli accessi — DEMO
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Creare gli accessi — DEMO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#riusare-un-operatore-che-cera-gia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Riusare un operatore che c'era già
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-chiudere-la-rete-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Chiudere la rete — DEMO
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-tailscale-e-apertura-del-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Tailscale e apertura del link
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verifica-prima-di-dare-il-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Verifica prima di dare il link
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uso-quotidiano" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Uso quotidiano
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Uso quotidiano">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aggiornare-la-demo-col-codice-nuovo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Aggiornare la demo col codice nuovo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-demo-finita-proxmox" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A demo finita — PROXMOX
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10_8_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_8_4" id="__nav_10_8_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Workstation
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_10_8_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10_8_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Workstation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../workstation-dev/configurazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Vm wrk1-dev (ubuntu)
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_9" id="__nav_10_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  GitHub
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_10_9">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  GitHub
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../github/configurazione/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentazione
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Glossario
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_11">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Glossario
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../glossario/glossario-utility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Glossario di dominio
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../glossario/devops%26db/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Dev&Ops
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../glossario/process-analysis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Process Analysis
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-creare-il-container-proxmox" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        1. Creare il container — PROXMOX
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pacchetti-di-base-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        2. Pacchetti di base — DEMO
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-copiare-applicazione-e-build-backend-dev" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        3. Copiare applicazione e build — BACKEND-DEV
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-copiare-il-database" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        4. Copiare il database
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-togliere-dalla-copia-le-credenziali-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        5. Togliere dalla copia le credenziali — DEMO
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-accendere-il-backend-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        6. Accendere il backend — DEMO
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Accendere il backend — DEMO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Nginx
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-creare-gli-accessi-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        7. Creare gli accessi — DEMO
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Creare gli accessi — DEMO">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#riusare-un-operatore-che-cera-gia" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Riusare un operatore che c'era già
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-chiudere-la-rete-demo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        8. Chiudere la rete — DEMO
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-tailscale-e-apertura-del-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        9. Tailscale e apertura del link
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verifica-prima-di-dare-il-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        10. Verifica prima di dare il link
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uso-quotidiano" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Uso quotidiano
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Uso quotidiano">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#aggiornare-la-demo-col-codice-nuovo" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Aggiornare la demo col codice nuovo
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-demo-finita-proxmox" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A demo finita — PROXMOX
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="demo-pubblica-temporanea-lxc-tailscale-funnel">Demo pubblica temporanea: LXC + Tailscale Funnel<a class="headerlink" href="#demo-pubblica-temporanea-lxc-tailscale-funnel" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>Ultimo aggiornamento</strong>: 18 dicembre 2026</p>
+<p><strong>Destinatari</strong>: chi deve mostrare ZeroErp a qualcuno fuori dalla rete per qualche giorno.</p>
+<p>✅ <strong>Eseguita dall'inizio alla fine il 17 dicembre 2026</strong> (container 105): le correzioni trovate
+strada facendo sono già nei passi qui sotto.</p>
+</blockquote>
+<p>Un container separato con applicazione, database e segreti propri. Il link è
+<code>https://demo.&lt;tailnet&gt;.ts.net</code>: chi lo riceve apre il browser e basta.</p>
+<div class="highlight"><pre><span></span><code>Internet ──HTTPS──&gt; Tailscale Funnel ──&gt; Nginx 127.0.0.1:8088 ──&gt; Gunicorn ──&gt; PostgreSQL 19
+                                         └────────────── tutto dentro l'LXC ─────────────┘
+</code></pre></div>
+<p><strong>Dove si lancia ogni blocco</strong> è scritto nel titolo del passo:</p>
+<table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Prompt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PROXMOX</strong></td>
+<td><code>root@proxmox-node1</code></td>
+</tr>
+<tr>
+<td><strong>DEMO</strong></td>
+<td><code>root@demo</code>, entrando da Proxmox con <code>pct enter 105</code></td>
+</tr>
+<tr>
+<td><strong>BACKEND-DEV</strong></td>
+<td><code>tid@backend-dev</code></td>
+</tr>
+<tr>
+<td><strong>DBDEV</strong></td>
+<td>la VM del database</td>
+</tr>
+</tbody>
+</table>
+<p>⛔ <strong>Niente blocchi incollati senza guardare i valori.</strong> Quelli da adattare sono le variabili
+in testa al blocco (<code>RETE</code>, <code>TAILNET</code>, …): si correggono lì e il resto si incolla com'è.</p>
+<hr />
+<h2 id="1-creare-il-container-proxmox">1. Creare il container — PROXMOX<a class="headerlink" href="#1-creare-il-container-proxmox" title="Permanent link">&para;</a></h2>
+<p>Prima si guarda, senza cambiare nulla:</p>
+<div class="highlight"><pre><span></span><code>pct<span class="w"> </span>list<span class="p">;</span><span class="w"> </span>qm<span class="w"> </span>list<span class="w">                     </span><span class="c1"># il 105 deve essere libero</span>
+free<span class="w"> </span>-m<span class="w">                               </span><span class="c1"># «available» sopra 3000</span>
+pvesm<span class="w"> </span>status<span class="w"> </span>--content<span class="w"> </span>rootdir<span class="w">        </span><span class="c1"># gli storage che accettano container</span>
+pct<span class="w"> </span>config<span class="w"> </span><span class="m">102</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>net0<span class="w">            </span><span class="c1"># bridge e rete in uso</span>
+pveam<span class="w"> </span>update
+pveam<span class="w"> </span>available<span class="w"> </span>--section<span class="w"> </span>system<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'debian-13.*amd64'</span>
+</code></pre></div>
+<p>L'IP deve essere libero. Il <code>ping</code> non basta, perché una macchina può ignorarlo: dopo il
+tentativo, <code>ip neigh</code> deve dire <code>FAILED</code>. Un indirizzo <code>lladdr</code> vuol dire occupato.</p>
+<div class="highlight"><pre><span></span><code>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">192</span>.168.X.51<span class="p">;</span><span class="w"> </span>ip<span class="w"> </span>neigh<span class="w"> </span>show<span class="w"> </span><span class="m">192</span>.168.X.51
+</code></pre></div>
+<p>Poi si crea, adattando le prime quattro righe. La catena di <code>&amp;&amp;</code> si ferma al primo errore:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">RETE</span><span class="o">=</span><span class="m">192</span>.168.X<span class="w">                        </span><span class="c1"># le prime tre cifre della LAN</span>
+<span class="nv">IP</span><span class="o">=</span><span class="nv">$RETE</span>.51
+<span class="nv">STORAGE</span><span class="o">=</span>fast-vm
+<span class="nv">TEMPLATE</span><span class="o">=</span>debian-13-standard_13.6-1_amd64.tar.zst
+
+pveam<span class="w"> </span>download<span class="w"> </span><span class="nb">local</span><span class="w"> </span><span class="nv">$TEMPLATE</span><span class="w"> </span><span class="se">\</span>
+<span class="o">&amp;&amp;</span><span class="w"> </span>pct<span class="w"> </span>create<span class="w"> </span><span class="m">105</span><span class="w"> </span>local:vztmpl/<span class="nv">$TEMPLATE</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--hostname<span class="w"> </span>demo<span class="w"> </span>--unprivileged<span class="w"> </span><span class="m">1</span><span class="w"> </span>--features<span class="w"> </span><span class="nv">nesting</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--cores<span class="w"> </span><span class="m">2</span><span class="w"> </span>--memory<span class="w"> </span><span class="m">2048</span><span class="w"> </span>--swap<span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--rootfs<span class="w"> </span><span class="nv">$STORAGE</span>:20<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--net0<span class="w"> </span><span class="nv">name</span><span class="o">=</span>eth0,bridge<span class="o">=</span>vmbr0,ip<span class="o">=</span><span class="nv">$IP</span>/24,gw<span class="o">=</span><span class="nv">$RETE</span>.1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--nameserver<span class="w"> </span><span class="m">1</span>.1.1.1<span class="w"> </span>--onboot<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
+<span class="o">&amp;&amp;</span><span class="w"> </span>pct<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="m">105</span><span class="w"> </span>--dev0<span class="w"> </span>/dev/net/tun<span class="w"> </span><span class="se">\</span>
+<span class="o">&amp;&amp;</span><span class="w"> </span>pct<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="m">102</span><span class="w"> </span>--memory<span class="w"> </span><span class="m">8192</span><span class="w"> </span><span class="se">\</span>
+<span class="o">&amp;&amp;</span><span class="w"> </span>pct<span class="w"> </span>start<span class="w"> </span><span class="m">105</span>
+
+pct<span class="w"> </span>list<span class="w">                              </span><span class="c1"># 102 e 105 «running»</span>
+free<span class="w"> </span>-m<span class="w">                               </span><span class="c1"># «available» sopra 2000</span>
+pct<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="m">105</span><span class="w"> </span>--<span class="w"> </span>ping<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>deb.debian.org
+</code></pre></div>
+<ul>
+<li><code>/dev/net/tun</code> serve a Tailscale (Proxmox 8.2 o successivo).</li>
+<li><code>pct set 102</code> abbassa <code>backend-dev</code> da 10 a 8 GB, per lasciare posto alla demo. Ha effetto
+  subito.</li>
+<li>Il DNS è esterno (<code>1.1.1.1</code>) di proposito: al passo 8 la LAN viene chiusa.</li>
+</ul>
+<h2 id="2-pacchetti-di-base-demo">2. Pacchetti di base — DEMO<a class="headerlink" href="#2-pacchetti-di-base-demo" title="Permanent link">&para;</a></h2>
+<p>La lingua va impostata <strong>prima</strong> di PostgreSQL: il cluster nasce con quella, e il database
+di sviluppo è <code>it_IT.UTF-8</code>.</p>
+<div class="highlight"><pre><span></span><code>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>apt<span class="w"> </span>-y<span class="w"> </span>full-upgrade
+apt<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>locales<span class="w"> </span>curl<span class="w"> </span>ca-certificates<span class="w"> </span>openssh-server<span class="w"> </span>postgresql-common
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/^# *it_IT.UTF-8/it_IT.UTF-8/'</span><span class="w"> </span>/etc/locale.gen<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>locale-gen
+update-locale<span class="w"> </span><span class="nv">LANG</span><span class="o">=</span>it_IT.UTF-8
+timedatectl<span class="w"> </span>set-timezone<span class="w"> </span>Europe/Rome
+<span class="nb">exit</span>
+</code></pre></div>
+<p>Rientrare con <code>pct enter 105</code>, poi:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">LANG</span><span class="o">=</span>it_IT.UTF-8
+/usr/share/postgresql-common/pgdg/apt.postgresql.org.sh<span class="w"> </span>-y
+apt<span class="w"> </span>-y<span class="w"> </span>install<span class="w"> </span>postgresql-19<span class="w"> </span>postgresql-19-postgis-3<span class="w"> </span>postgresql-19-plpgsql-check<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>postgresql-19-pgtap<span class="w"> </span>pgagent<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>redis-server<span class="w"> </span>nginx<span class="w"> </span>nftables<span class="w"> </span>python3<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libpango-1.0-0<span class="w"> </span>libpangoft2-1.0-0<span class="w"> </span>libharfbuzz0b<span class="w"> </span>libharfbuzz-subset0<span class="w"> </span>libfontconfig1<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libcairo2<span class="w"> </span>libgdk-pixbuf-2.0-0<span class="w"> </span>shared-mime-info<span class="w"> </span>fonts-dejavu-core<span class="w"> </span>fonts-liberation<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>libssl3<span class="w"> </span>libffi8<span class="w"> </span>libsqlite3-0<span class="w"> </span>libbz2-1.0<span class="w"> </span>libreadline8<span class="w"> </span>liblzma5<span class="w"> </span>libgdbm6
+
+mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/systemd/system/postgresql@19-main.service.d
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'\[Service\]\nLimitNOFILE=65536\n'</span><span class="w"> </span>&gt;<span class="w"> </span>/etc/systemd/system/postgresql@19-main.service.d/override.conf
+systemctl<span class="w"> </span>daemon-reload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>postgresql@19-main
+
+<span class="c1"># L'utente dell'applicazione: stesso nome e percorsi di backend-dev, ma SENZA sudo</span>
+adduser<span class="w"> </span>tid
+</code></pre></div>
+<p>pgAgent serve solo perché l'estensione è nel dump: il suo demone non va avviato.</p>
+<h2 id="3-copiare-applicazione-e-build-backend-dev">3. Copiare applicazione e build — BACKEND-DEV<a class="headerlink" href="#3-copiare-applicazione-e-build-backend-dev" title="Permanent link">&para;</a></h2>
+<p>La prima connessione resta aperta, così la password si scrive una volta sola.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/apps/ZeroErp
+<span class="nv">DEMO</span><span class="o">=</span>tid@192.168.X.51
+<span class="nv">S</span><span class="o">=</span><span class="s2">"-o ControlPath=</span><span class="nv">$HOME</span><span class="s2">/.ssh/demo-%C"</span>
+ssh<span class="w"> </span><span class="nv">$S</span><span class="w"> </span>-o<span class="w"> </span><span class="nv">ControlMaster</span><span class="o">=</span>yes<span class="w"> </span>-o<span class="w"> </span><span class="nv">ControlPersist</span><span class="o">=</span>30m<span class="w"> </span>-fN<span class="w"> </span><span class="nv">$DEMO</span>
+
+<span class="c1"># Codice: solo i file versionati, senza cronologia git e senza .env</span>
+ssh<span class="w"> </span><span class="nv">$S</span><span class="w"> </span><span class="nv">$DEMO</span><span class="w"> </span><span class="s1">'mkdir -p ~/apps/ZeroErp ~/.pyenv/versions ~/demo-dist'</span>
+git<span class="w"> </span>archive<span class="w"> </span>HEAD<span class="w"> </span>backend<span class="w"> </span>scripts/sql<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span><span class="nv">$S</span><span class="w"> </span><span class="nv">$DEMO</span><span class="w"> </span><span class="s1">'tar -x -C ~/apps/ZeroErp'</span>
+scp<span class="w"> </span><span class="nv">$S</span><span class="w"> </span>backend/deploy/nginx/zeroerp-demo.conf<span class="w"> </span><span class="nv">$DEMO</span>:apps/ZeroErp/
+
+<span class="c1"># Python e dipendenze: stesso Debian, stesso percorso, quindi si copiano</span>
+tar<span class="w"> </span>-C<span class="w"> </span>~/.pyenv/versions<span class="w"> </span>-cz<span class="w"> </span><span class="m">3</span>.15.2<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span><span class="nv">$S</span><span class="w"> </span><span class="nv">$DEMO</span><span class="w"> </span><span class="s1">'tar -xz -C ~/.pyenv/versions'</span>
+tar<span class="w"> </span>-C<span class="w"> </span>backend<span class="w"> </span>-cz<span class="w"> </span>.venv<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span><span class="nv">$S</span><span class="w"> </span><span class="nv">$DEMO</span><span class="w"> </span><span class="s1">'tar -xz -C ~/apps/ZeroErp/backend'</span>
+
+<span class="c1"># Frontend: si compila qui, che ha più memoria; si copia solo se la build riesce</span>
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>frontend<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="o">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>tar<span class="w"> </span>-C<span class="w"> </span>frontend/dist<span class="w"> </span>-cz<span class="w"> </span>.<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span><span class="nv">$S</span><span class="w"> </span><span class="nv">$DEMO</span><span class="w"> </span><span class="s1">'rm -rf ~/demo-dist/* &amp;&amp; tar -xz -C ~/demo-dist'</span>
+</code></pre></div>
+<p>Verifica, sempre da <code>backend-dev</code>:</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span><span class="nv">$S</span><span class="w"> </span><span class="nv">$DEMO</span><span class="w"> </span><span class="s1">'cd ~/apps/ZeroErp/backend &amp;&amp; .venv/bin/python -c "import django, psycopg, weasyprint; print(django.__version__)"; ls ~/demo-dist; ls -a | grep env'</span>
+</code></pre></div>
+<p>Devono comparire la versione di Django, <code>index.html</code> con <code>assets</code>, e <strong>nessun</strong> <code>.env.systemd</code>.</p>
+<p>⛔ <strong>Non copiare</strong> <code>.env.systemd</code>, <code>backend/var/</code> (contiene copie dei segreti) o <code>~/.ssh</code>.</p>
+<h2 id="4-copiare-il-database">4. Copiare il database<a class="headerlink" href="#4-copiare-il-database" title="Permanent link">&para;</a></h2>
+<p><strong>DBDEV</strong> — i registri tecnici si copiano vuoti:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>pg_dump<span class="w"> </span>-Fc<span class="w"> </span>-d<span class="w"> </span>zeroerp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exclude-table-data<span class="o">=</span>dbops.request_log<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--exclude-table-data<span class="o">=</span>dbops.error_log<span class="w"> </span>&gt;<span class="w"> </span>~/zeroerp-demo.dump
+scp<span class="w"> </span>~/zeroerp-demo.dump<span class="w"> </span>tid@192.168.X.51:
+rm<span class="w"> </span>~/zeroerp-demo.dump
+</code></pre></div>
+<p><strong>DEMO</strong> — ruoli e ripristino:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/home/tid/apps/ZeroErp
+<span class="o">(</span><span class="w"> </span><span class="nb">umask</span><span class="w"> </span><span class="m">077</span><span class="p">;</span><span class="w"> </span><span class="k">for</span><span class="w"> </span>r<span class="w"> </span><span class="k">in</span><span class="w"> </span>OWNER<span class="w"> </span>JOB<span class="w"> </span>APP<span class="w"> </span>LOG<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$r</span><span class="s2">=</span><span class="k">$(</span>openssl<span class="w"> </span>rand<span class="w"> </span>-hex<span class="w"> </span><span class="m">24</span><span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span><span class="w"> </span>&gt;<span class="w"> </span>/root/demo-db.env<span class="w"> </span><span class="o">)</span>
+.<span class="w"> </span>/root/demo-db.env
+
+runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">fase</span><span class="o">=</span>ruoli<span class="w"> </span>-v<span class="w"> </span><span class="nv">db_name</span><span class="o">=</span>zeroerp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="nv">owner_password</span><span class="o">=</span><span class="s2">"</span><span class="nv">$OWNER</span><span class="s2">"</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">job_password</span><span class="o">=</span><span class="s2">"</span><span class="nv">$JOB</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-v<span class="w"> </span><span class="nv">app_password</span><span class="o">=</span><span class="s2">"</span><span class="nv">$APP</span><span class="s2">"</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">log_password</span><span class="o">=</span><span class="s2">"</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span>&lt;<span class="w"> </span>scripts/sql/provision_zeroerp.sql
+
+<span class="c1"># Ruolo personale citato nei permessi del dump: qui non può collegarsi</span>
+runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-c<span class="w"> </span><span class="s2">"CREATE ROLE titodb NOLOGIN"</span>
+runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-c<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"ALTER DATABASE zeroerp SET search_path = \"\$user\", public, topology"</span>
+
+<span class="c1"># LC_ALL=C: messaggi in inglese, altrimenti la ricerca di «error:» non troverebbe niente</span>
+runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>env<span class="w"> </span><span class="nv">LC_ALL</span><span class="o">=</span>C<span class="w"> </span>pg_restore<span class="w"> </span>-d<span class="w"> </span>zeroerp<span class="w"> </span>&lt;<span class="w"> </span>/home/tid/zeroerp-demo.dump<span class="w"> </span><span class="m">2</span>&gt;<span class="w"> </span>/root/restore.log
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"esito: </span><span class="nv">$?</span><span class="s2">"</span><span class="w">                          </span><span class="c1"># 0 = nessun errore</span>
+grep<span class="w"> </span>-A2<span class="w"> </span><span class="s1">'error:'</span><span class="w"> </span>/root/restore.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-40
+
+<span class="c1"># Controprova: su dbdev la stessa query deve dare gli stessi numeri</span>
+runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-d<span class="w"> </span>zeroerp<span class="w"> </span>-c<span class="w"> </span><span class="s2">"SELECT</span>
+<span class="s2">  (SELECT count(*) FROM pg_class WHERE relkind = 'r') AS tabelle,</span>
+<span class="s2">  (SELECT count(*) FROM pg_proc) AS funzioni,</span>
+<span class="s2">  (SELECT count(*) FROM pg_trigger WHERE NOT tgisinternal) AS trigger,</span>
+<span class="s2">  (SELECT count(*) FROM pg_policy) AS policy,</span>
+<span class="s2">  (SELECT count(*) FROM django.auth_user) AS utenti"</span>
+</code></pre></div>
+<p>Sono innocui solo gli errori «esiste già» su schemi ed estensioni. Con qualunque altro
+errore ci si ferma qui.</p>
+<h2 id="5-togliere-dalla-copia-le-credenziali-demo">5. Togliere dalla copia le credenziali — DEMO<a class="headerlink" href="#5-togliere-dalla-copia-le-credenziali-demo" title="Permanent link">&para;</a></h2>
+<p>La copia porta con sé password degli utenti, secondi fattori e caselle email. Si azzerano
+<strong>prima</strong> di accendere l'applicazione. I trigger si sospendono per la sola transazione.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/home/tid/apps/ZeroErp
+runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span>zeroerp<span class="w"> </span><span class="s">&lt;&lt;'SQL'</span>
+<span class="s">BEGIN;</span>
+<span class="s">SET LOCAL session_replication_role = replica;</span>
+<span class="s">UPDATE django.auth_user SET password = '!' || encode(gen_random_bytes(20), 'hex');</span>
+<span class="s">DELETE FROM config.auth_totp_device;</span>
+<span class="s">UPDATE config.email_account</span>
+<span class="s">   SET smtp_host = 'smtp.invalid', smtp_username = 'demo', smtp_password_encrypted = '';</span>
+<span class="s">COMMIT;</span>
+<span class="s">SQL</span>
+
+<span class="c1"># Diritti, verifica del proprietario e canale dei registri degli errori</span>
+runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span>zeroerp<span class="w"> </span>-v<span class="w"> </span><span class="nv">fase</span><span class="o">=</span>post<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>&lt;<span class="w"> </span>scripts/sql/provision_zeroerp.sql
+runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span>zeroerp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>&lt;<span class="w"> </span>scripts/sql/provision_dblink_log_channel.sql
+
+.<span class="w"> </span>/root/demo-db.env
+cat<span class="w"> </span>&gt;<span class="w"> </span>/etc/postgresql-common/pg_service.conf<span class="w"> </span><span class="s">&lt;&lt;'E'</span>
+<span class="s">\[zeroerp_log\]</span>
+<span class="s">host=127.0.0.1</span>
+<span class="s">port=5432</span>
+<span class="s">dbname=zeroerp</span>
+<span class="s">user=zeroerp_log</span>
+<span class="s">passfile=/var/lib/postgresql/.pgpass</span>
+<span class="s">E</span>
+chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span>/etc/postgresql-common/pg_service.conf
+<span class="nb">echo</span><span class="w"> </span><span class="s2">"127.0.0.1:5432:zeroerp:zeroerp_log:</span><span class="nv">$LOG</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/var/lib/postgresql/.pgpass
+chown<span class="w"> </span>postgres:<span class="w"> </span>/var/lib/postgresql/.pgpass<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/var/lib/postgresql/.pgpass
+rm<span class="w"> </span>/home/tid/zeroerp-demo.dump
+</code></pre></div>
+<p>La fase <code>post</code> deve finire con «un owner solo: verificato». L'ambiente resta <code>SVILUPPO</code>,
+copiato dal dump: serve al passo 7 per creare gli utenti di prova.</p>
+<h2 id="6-accendere-il-backend-demo">6. Accendere il backend — DEMO<a class="headerlink" href="#6-accendere-il-backend-demo" title="Permanent link">&para;</a></h2>
+<p>Adattare la prima riga. Non c'è nessuna riga <code>THROTTLE</code>: valgono i limiti di
+produzione, 5 tentativi di login ogni 5 minuti. L'assistente AI è spento, altrimenti i
+visitatori consumerebbero la chiave a pagamento.</p>
+<div class="highlight"><pre><span></span><code><span class="nv">TAILNET</span><span class="o">=</span>tail1234ef<span class="w">                    </span><span class="c1"># il proprio, dalla console Tailscale &gt; DNS</span>
+<span class="nv">HOST</span><span class="o">=</span>demo.<span class="nv">$TAILNET</span>.ts.net
+.<span class="w"> </span>/root/demo-db.env
+<span class="nv">APPDIR</span><span class="o">=</span>/home/tid/apps/ZeroErp/backend
+<span class="nv">PY</span><span class="o">=</span><span class="nv">$APPDIR</span>/.venv/bin/python
+
+cat<span class="w"> </span>&gt;<span class="w"> </span><span class="nv">$APPDIR</span>/.env.systemd<span class="w"> </span><span class="s">&lt;&lt;E</span>
+<span class="s">DJANGO_SE</span>CRET_KEY<span class="o">=</span><span class="s2">"</span><span class="k">$(</span>runuser<span class="w"> </span>-u<span class="w"> </span>tid<span class="w"> </span>--<span class="w"> </span><span class="nv">$PY</span><span class="w"> </span>-c<span class="w"> </span><span class="s1">'import secrets; print(secrets.token_urlsafe(64))'</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">DJANGO_FIELD_ENCRYPTION_KEYS</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>runuser<span class="w"> </span>-u<span class="w"> </span>tid<span class="w"> </span>--<span class="w"> </span><span class="nv">$PY</span><span class="w"> </span>-c<span class="w"> </span><span class="s1">'from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())'</span><span class="k">)</span><span class="s2">"</span>
+<span class="nv">DJANGO_DEBUG</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">DJANGO_API_DOCS_ENABLED</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">DJANGO_ALLOWED_HOSTS</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOST</span><span class="s2">,localhost,127.0.0.1"</span>
+<span class="nv">DJANGO_TRUSTED_PROXY_COUNT</span><span class="o">=</span><span class="m">1</span>
+<span class="nv">DJANGO_SECURE_HSTS_SECONDS</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">FRONTEND_URL</span><span class="o">=</span><span class="s2">"https://</span><span class="nv">$HOST</span><span class="s2">"</span>
+<span class="nv">DB_HOST</span><span class="o">=</span><span class="m">127</span>.0.0.1
+<span class="nv">DB_PORT</span><span class="o">=</span><span class="m">5432</span>
+<span class="nv">DB_NAME</span><span class="o">=</span><span class="s2">"zeroerp"</span>
+<span class="nv">DB_USER</span><span class="o">=</span><span class="s2">"zeroerp_app"</span>
+<span class="nv">DB_PASSWORD</span><span class="o">=</span><span class="s2">"</span><span class="nv">$APP</span><span class="s2">"</span>
+<span class="nv">AI_ENABLED</span><span class="o">=</span><span class="m">0</span>
+<span class="nv">ZEROERP_GUNICORN_WORKERS</span><span class="o">=</span><span class="m">2</span>
+E
+chown<span class="w"> </span>tid:<span class="w"> </span><span class="nv">$APPDIR</span>/.env.systemd<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span><span class="nv">$APPDIR</span>/.env.systemd
+
+cat<span class="w"> </span>&gt;<span class="w"> </span>/etc/systemd/system/zeroerp-gunicorn.service<span class="w"> </span><span class="s">&lt;&lt;E</span>
+<span class="s">\[Unit\]</span>
+<span class="s">Description=ZeroE</span>rp<span class="w"> </span>Gunicorn<span class="w"> </span><span class="o">(</span>demo<span class="o">)</span>
+<span class="nv">After</span><span class="o">=</span>network.target<span class="w"> </span>postgresql.service<span class="w"> </span>redis-server.service
+
+<span class="se">\[</span>Service<span class="se">\]</span>
+<span class="nv">User</span><span class="o">=</span>tid
+<span class="nv">Group</span><span class="o">=</span>tid
+<span class="nv">WorkingDirectory</span><span class="o">=</span><span class="nv">$APPDIR</span>
+<span class="nv">EnvironmentFile</span><span class="o">=</span><span class="nv">$APPDIR</span>/.env.systemd
+<span class="nv">ExecStart</span><span class="o">=</span><span class="nv">$APPDIR</span>/bin/start-gunicorn.sh
+<span class="nv">Restart</span><span class="o">=</span>on-failure
+<span class="nv">RestartSec</span><span class="o">=</span><span class="m">3</span>
+<span class="nv">NoNewPrivileges</span><span class="o">=</span><span class="nb">true</span>
+<span class="nv">PrivateTmp</span><span class="o">=</span><span class="nb">true</span>
+
+<span class="se">\[</span>Install<span class="se">\]</span>
+<span class="nv">WantedBy</span><span class="o">=</span>multi-user.target
+E
+
+<span class="c1"># Solo i tre processi che servono alle schermate: niente email, fatturazione, digest e smoke</span>
+rm<span class="w"> </span>-rf<span class="w"> </span>/root/units<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>mkdir<span class="w"> </span>/root/units
+<span class="nv">$APPDIR</span>/bin/install-timers.sh<span class="w"> </span>--render-only<span class="w"> </span>/root/units
+cp<span class="w"> </span>/root/units/zeroerp-<span class="o">{</span>coda-lavori,coda-stampa<span class="o">}</span>.<span class="o">{</span>service,timer<span class="o">}</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>/root/units/zeroerp-listen-permessi.service<span class="w"> </span>/etc/systemd/system/
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/^Group=www-data/Group=tid/'</span><span class="w"> </span>/etc/systemd/system/zeroerp-<span class="o">{</span>coda-lavori,coda-stampa,listen-permessi<span class="o">}</span>.service
+
+systemctl<span class="w"> </span>disable<span class="w"> </span>--now<span class="w"> </span>pgagent<span class="w"> </span><span class="m">2</span>&gt;/dev/null
+systemctl<span class="w"> </span>daemon-reload
+systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>--now<span class="w"> </span>redis-server<span class="w"> </span>zeroerp-gunicorn<span class="w"> </span>zeroerp-coda-lavori.timer<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>zeroerp-coda-stampa.timer<span class="w"> </span>zeroerp-listen-permessi
+sleep<span class="w"> </span><span class="m">8</span>
+curl<span class="w"> </span>-i<span class="w"> </span>http://127.0.0.1:8000/health<span class="w">      </span><span class="c1"># atteso: 200</span>
+systemctl<span class="w"> </span>--no-pager<span class="w"> </span>--failed<span class="w">             </span><span class="c1"># atteso: nessuna unità zeroerp</span>
+</code></pre></div>
+<p>⛔ Non lanciare <code>install-timers.sh</code> senza <code>--render-only</code>: accenderebbe tutti i processi.</p>
+<h3 id="nginx">Nginx<a class="headerlink" href="#nginx" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>/var/www/ZeroErp/demo
+cp<span class="w"> </span>-r<span class="w"> </span>/home/tid/demo-dist/.<span class="w"> </span>/var/www/ZeroErp/demo/
+chmod<span class="w"> </span>-R<span class="w"> </span>a+rX<span class="w"> </span>/var/www/ZeroErp
+
+cp<span class="w"> </span>/home/tid/apps/ZeroErp/backend/deploy/nginx/zeroerp-<span class="o">{</span>ratelimit,log<span class="o">}</span>.conf<span class="w"> </span>/etc/nginx/conf.d/
+cp<span class="w"> </span>/home/tid/apps/ZeroErp/zeroerp-demo.conf<span class="w"> </span>/etc/nginx/sites-available/
+ln<span class="w"> </span>-sf<span class="w"> </span>/etc/nginx/sites-available/zeroerp-demo.conf<span class="w"> </span>/etc/nginx/sites-enabled/
+rm<span class="w"> </span>-f<span class="w"> </span>/etc/nginx/sites-enabled/default
+nginx<span class="w"> </span>-t<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>nginx
+curl<span class="w"> </span>-I<span class="w"> </span>http://127.0.0.1:8088/<span class="w">            </span><span class="c1"># atteso: 200</span>
+</code></pre></div>
+<h2 id="7-creare-gli-accessi-demo">7. Creare gli accessi — DEMO<a class="headerlink" href="#7-creare-gli-accessi-demo" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/home/tid/apps/ZeroErp/backend
+runuser<span class="w"> </span>-u<span class="w"> </span>tid<span class="w"> </span>--<span class="w"> </span>bin/run-command.sh<span class="w"> </span>provision_utenti_sviluppo<span class="w"> </span>--nuove-password
+</code></pre></div>
+<p>Il comando stampa le password nuove degli utenti <code>dev.*</code> e, per chi deve averlo, la chiave
+del secondo fattore, da inserire a mano in un'app di autenticazione. Si salvano in un
+gestore di password: non vengono mostrate una seconda volta.</p>
+<p>Tutti gli altri utenti non possono entrare: il passo 5 ha tolto loro la password. Al cliente
+si dà <strong>un solo</strong> utente, quello col perimetro più stretto che basta alla demo, e <strong>mai</strong>
+<code>dev.smoke</code>, che è super admin.</p>
+<h3 id="riusare-un-operatore-che-cera-gia">Riusare un operatore che c'era già<a class="headerlink" href="#riusare-un-operatore-che-cera-gia" title="Permanent link">&para;</a></h3>
+<p>Gli utenti <code>dev.*</code> vedono solo l'azienda di prova A. Per mostrare i dati di un'altra azienda
+si ridà la password a un operatore <strong>non amministratore</strong> già presente nella copia. La
+password si scrive a mano e non resta nella cronologia.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/home/tid/apps/ZeroErp/backend
+<span class="nv">UTENTE</span><span class="o">=</span>nome.utente
+<span class="nb">read</span><span class="w"> </span>-rsp<span class="w"> </span><span class="s2">"Password nuova per </span><span class="nv">$UTENTE</span><span class="s2">: "</span><span class="w"> </span>PW<span class="p">;</span><span class="w"> </span><span class="nb">echo</span>
+<span class="nv">HASH</span><span class="o">=</span><span class="k">$(</span><span class="nb">printf</span><span class="w"> </span>%s<span class="w"> </span><span class="s2">"</span><span class="nv">$PW</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>runuser<span class="w"> </span>-u<span class="w"> </span>tid<span class="w"> </span>--<span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s1">'source bin/carica-env.sh &amp;&amp; carica_env_zeroerp "$PWD" &amp;&amp; DJANGO_SETTINGS_MODULE=zeroerp_backend.settings .venv/bin/python -c "</span>
+<span class="s1">import sys, django; django.setup()</span>
+<span class="s1">from django.contrib.auth.hashers import make_password</span>
+<span class="s1">from django.contrib.auth.password_validation import validate_password</span>
+<span class="s1">p = sys.stdin.read(); validate_password(p); print(make_password(p))"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1<span class="k">)</span>
+<span class="nb">unset</span><span class="w"> </span>PW
+<span class="se">\[</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$HASH</span><span class="s2">"</span><span class="w"> </span><span class="se">\]</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>runuser<span class="w"> </span>-u<span class="w"> </span>postgres<span class="w"> </span>--<span class="w"> </span>psql<span class="w"> </span>-X<span class="w"> </span>-v<span class="w"> </span><span class="nv">ON_ERROR_STOP</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>-d<span class="w"> </span>zeroerp<span class="w"> </span>-v<span class="w"> </span><span class="nv">h</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HASH</span><span class="s2">"</span><span class="w"> </span>-v<span class="w"> </span><span class="nv">u</span><span class="o">=</span><span class="s2">"</span><span class="nv">$UTENTE</span><span class="s2">"</span><span class="w"> </span><span class="s">&lt;&lt;'SQL'</span>
+<span class="s">BEGIN;</span>
+<span class="s">SET LOCAL session_replication_role = replica;</span>
+<span class="s">UPDATE django.auth_user SET password = :'h' WHERE username = :'u' AND is_active RETURNING username;</span>
+<span class="s">COMMIT;</span>
+<span class="s">SELECT * FROM script.fn_totp_obbligatorio((SELECT id FROM django.auth_user WHERE username = :'u'));</span>
+<span class="s">SQL</span>
+</code></pre></div>
+<p>L'ultima riga dice se il secondo fattore è obbligatorio: in quel caso lo si configura al primo
+ingresso.</p>
+<h2 id="8-chiudere-la-rete-demo">8. Chiudere la rete — DEMO<a class="headerlink" href="#8-chiudere-la-rete-demo" title="Permanent link">&para;</a></h2>
+<p>Dalla demo non si deve poter raggiungere la rete di casa, gli altri nodi Tailscale o un
+server di posta. Le connessioni che <strong>arrivano</strong> dalla LAN continuano a funzionare.</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># La prova va fatta PRIMA e DOPO, verso una porta che di sicuro risponde (SSH di backend-dev):</span>
+<span class="c1"># se già prima dicesse «chiusa», l'indirizzo sarebbe sbagliato e la prova non varrebbe niente.</span>
+<span class="nv">VICINO</span><span class="o">=</span><span class="m">192</span>.168.X.8
+prova_lan<span class="o">()</span><span class="w"> </span><span class="o">{</span><span class="w"> </span>timeout<span class="w"> </span><span class="m">3</span><span class="w"> </span>bash<span class="w"> </span>-c<span class="w"> </span><span class="s2">"&lt;/dev/tcp/</span><span class="nv">$VICINO</span><span class="s2">/22"</span><span class="w"> </span><span class="m">2</span>&gt;/dev/null<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>aperta<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>chiusa<span class="p">;</span><span class="w"> </span><span class="o">}</span>
+prova_lan<span class="w">                                 </span><span class="c1"># deve dire «aperta»</span>
+
+cat<span class="w"> </span>&gt;<span class="w"> </span>/etc/nftables.conf<span class="w"> </span><span class="s">&lt;&lt;'E'</span>
+<span class="s">#!/usr/sbin/nft -f</span>
+<span class="s">table inet demo</span>
+<span class="s">delete table inet demo</span>
+<span class="s">table inet demo {</span>
+<span class="s">  chain uscita {</span>
+<span class="s">    type filter hook output priority 0; policy accept;</span>
+<span class="s">    oifname "lo" accept</span>
+<span class="s">    ct state established,related accept</span>
+<span class="s">    tcp dport { 25, 465, 587 } reject</span>
+<span class="s">    oifname "tailscale0" reject</span>
+<span class="s">    ip daddr { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } reject</span>
+<span class="s">    ip6 daddr fc00::/7 reject</span>
+<span class="s">  }</span>
+<span class="s">}</span>
+<span class="s">E</span>
+nft<span class="w"> </span>-c<span class="w"> </span>-f<span class="w"> </span>/etc/nftables.conf<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>nftables<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>nftables
+systemctl<span class="w"> </span>disable<span class="w"> </span>--now<span class="w"> </span>ssh<span class="w">               </span><span class="c1"># le copie sono finite: si entra con pct enter</span>
+
+prova_lan<span class="w">                                 </span><span class="c1"># deve dire «chiusa»</span>
+curl<span class="w"> </span>-sI<span class="w"> </span>https://deb.debian.org<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w"> </span><span class="c1"># Internet deve funzionare</span>
+</code></pre></div>
+<h2 id="9-tailscale-e-apertura-del-link">9. Tailscale e apertura del link<a class="headerlink" href="#9-tailscale-e-apertura-del-link" title="Permanent link">&para;</a></h2>
+<p>Nella console di Tailscale, una volta sola:</p>
+<ol>
+<li><strong>DNS</strong>: attivare MagicDNS e <strong>HTTPS Certificates</strong>.</li>
+<li><strong>Access controls</strong>: aggiungere queste voci a quelle che ci sono già.</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nt">"tagOwners"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"tag:demo"</span><span class="p">:</span><span class="w"> </span><span class="err">\</span><span class="p">[</span><span class="s2">"autogroup:admin"</span><span class="err">\</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="nt">"nodeAttrs"</span><span class="p">:</span><span class="w"> </span><span class="err">\</span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"target"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"tag:demo"</span><span class="err">\</span><span class="p">],</span><span class="w"> </span><span class="nt">"attr"</span><span class="p">:</span><span class="w"> </span><span class="err">\</span><span class="p">[</span><span class="s2">"funnel"</span><span class="err">\</span><span class="p">]</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span>
+</code></pre></div>
+<p><strong>DEMO</strong>:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-fsSL<span class="w"> </span>https://tailscale.com/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+tailscale<span class="w"> </span>up<span class="w"> </span>--hostname<span class="o">=</span>demo<span class="w"> </span>--advertise-tags<span class="o">=</span>tag:demo<span class="w"> </span>--accept-dns<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--accept-routes<span class="o">=</span><span class="nb">false</span>
+tailscale<span class="w"> </span>status<span class="w">                          </span><span class="c1"># il nome deve essere «demo», non «demo-1»</span>
+
+tailscale<span class="w"> </span>funnel<span class="w"> </span>--bg<span class="w"> </span>http://127.0.0.1:8088
+tailscale<span class="w"> </span>funnel<span class="w"> </span>status
+</code></pre></div>
+<p>Se il nome è diverso da <code>demo</code>, va corretto in <code>.env.systemd</code> (<code>FRONTEND_URL</code> e
+<code>DJANGO_ALLOWED_HOSTS</code>), poi <code>systemctl restart zeroerp-gunicorn</code>.</p>
+<h2 id="10-verifica-prima-di-dare-il-link">10. Verifica prima di dare il link<a class="headerlink" href="#10-verifica-prima-di-dare-il-link" title="Permanent link">&para;</a></h2>
+<p>Dal telefono <strong>in 4G, con Tailscale spento</strong>:</p>
+<ul>
+<li>[ ] la pagina si apre e il certificato è valido;</li>
+<li>[ ] il login funziona, secondo fattore compreso;</li>
+<li>[ ] una lista si apre e un PDF viene generato;</li>
+<li>[ ] <code>https://demo.&lt;tailnet&gt;.ts.net/media/</code> risponde 404;</li>
+<li>[ ] in <code>/var/log/nginx/zeroerp-demo.access.log</code> compare l'IP del telefono, <strong>non</strong> <code>127.0.0.1</code>.</li>
+</ul>
+<p>A questo punto, su <strong>PROXMOX</strong>, si salva lo stato pulito. Su uno storage a cartella (<code>dir</code>)
+gli snapshot dei container non esistono: si fa un backup.</p>
+<div class="highlight"><pre><span></span><code>vzdump<span class="w"> </span><span class="m">105</span><span class="w"> </span>--storage<span class="w"> </span>nas-backup<span class="w"> </span>--mode<span class="w"> </span>stop<span class="w"> </span>--compress<span class="w"> </span>zstd
+</code></pre></div>
+<h2 id="uso-quotidiano">Uso quotidiano<a class="headerlink" href="#uso-quotidiano" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Serve</th>
+<th>Comando</th>
+<th>Dove</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chiudere il link</td>
+<td><code>tailscale funnel reset</code></td>
+<td>DEMO</td>
+</tr>
+<tr>
+<td>Riaprirlo (stesso indirizzo)</td>
+<td><code>tailscale funnel --bg http://127.0.0.1:8088</code></td>
+<td>DEMO</td>
+</tr>
+<tr>
+<td>Vedere chi entra</td>
+<td><code>tail -f /var/log/nginx/zeroerp-demo.access.log</code></td>
+<td>DEMO</td>
+</tr>
+<tr>
+<td>Errori del backend</td>
+<td><code>journalctl -u zeroerp-gunicorn -n 100</code></td>
+<td>DEMO</td>
+</tr>
+<tr>
+<td>Aggiornare il sistema</td>
+<td><code>apt update &amp;&amp; apt -y upgrade</code></td>
+<td>DEMO</td>
+</tr>
+<tr>
+<td>Tornare allo stato pulito</td>
+<td>vedi sotto</td>
+<td>PROXMOX</td>
+</tr>
+<tr>
+<td>Staccare tutto subito</td>
+<td><code>pct stop 105</code></td>
+<td>PROXMOX</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aggiornare-la-demo-col-codice-nuovo">Aggiornare la demo col codice nuovo<a class="headerlink" href="#aggiornare-la-demo-col-codice-nuovo" title="Permanent link">&para;</a></h3>
+<p>SSH sulla demo è spento (passo 8): i file passano da Proxmox con <code>pct pull</code> e <code>pct push</code>.
+Si porta ciò che è <strong>committato</strong>, come al passo 3; <code>.env</code>, <code>.venv</code> e database restano quelli
+della demo. ⚠️ Un aggiornamento che porta changeSet nuovi del database non basta così: la
+copia del database va rifatta (passo 4).</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># BACKEND-DEV</span>
+<span class="nb">cd</span><span class="w"> </span>~/apps/ZeroErp
+<span class="o">(</span><span class="nb">cd</span><span class="w"> </span>frontend<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>npm<span class="w"> </span>run<span class="w"> </span>build<span class="o">)</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>archive<span class="w"> </span>-o<span class="w"> </span>/tmp/demo-agg.tar<span class="w"> </span>HEAD<span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>tar<span class="w"> </span>-rf<span class="w"> </span>/tmp/demo-agg.tar<span class="w"> </span>-C<span class="w"> </span>frontend<span class="w"> </span>dist
+
+<span class="c1"># PROXMOX</span>
+pct<span class="w"> </span>pull<span class="w"> </span><span class="m">102</span><span class="w"> </span>/tmp/demo-agg.tar<span class="w"> </span>/root/demo-agg.tar<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>pct<span class="w"> </span>push<span class="w"> </span><span class="m">105</span><span class="w"> </span>/root/demo-agg.tar<span class="w"> </span>/tmp/demo-agg.tar<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>/root/demo-agg.tar
+
+<span class="c1"># DEMO</span>
+chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span>/tmp/demo-agg.tar<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>runuser<span class="w"> </span>-u<span class="w"> </span>tid<span class="w"> </span>--<span class="w"> </span>tar<span class="w"> </span>-xf<span class="w"> </span>/tmp/demo-agg.tar<span class="w"> </span>-C<span class="w"> </span>/home/tid/apps/ZeroErp<span class="w"> </span>backend<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/www/ZeroErp/demo/*<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>tar<span class="w"> </span>-xf<span class="w"> </span>/tmp/demo-agg.tar<span class="w"> </span>-C<span class="w"> </span>/var/www/ZeroErp/demo<span class="w"> </span>--strip-components<span class="o">=</span><span class="m">1</span><span class="w"> </span>dist<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span>-R<span class="w"> </span>a+rX<span class="w"> </span>/var/www/ZeroErp<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="o">&amp;&amp;</span><span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>zeroerp-gunicorn<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>/tmp/demo-agg.tar
+sleep<span class="w"> </span><span class="m">3</span><span class="p">;</span><span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span>http://127.0.0.1:8088/<span class="w">     </span><span class="c1"># atteso 200</span>
+</code></pre></div>
+<p>Dal browser si ricarica forzando (Ctrl+F5), o resta la versione vecchia in memoria. Il backup
+si rifà <strong>dopo</strong> l'aggiornamento.</p>
+<p>Per tornare allo stato pulito si ripristina il backup. ⚠️ Sovrascrive il container:</p>
+<div class="highlight"><pre><span></span><code>pvesm<span class="w"> </span>list<span class="w"> </span>nas-backup<span class="w"> </span>--vmid<span class="w"> </span><span class="m">105</span><span class="w">      </span><span class="c1"># copiare il nome completo del backup</span>
+<span class="nv">BACKUP</span><span class="o">=</span>nas-backup:backup/NOME-DEL-FILE
+pct<span class="w"> </span>stop<span class="w"> </span><span class="m">105</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pct<span class="w"> </span>restore<span class="w"> </span><span class="m">105</span><span class="w"> </span><span class="nv">$BACKUP</span><span class="w"> </span>--storage<span class="w"> </span>fast-vm<span class="w"> </span>--force<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>pct<span class="w"> </span>start<span class="w"> </span><span class="m">105</span>
+</code></pre></div>
+<h2 id="a-demo-finita-proxmox">A demo finita — PROXMOX<a class="headerlink" href="#a-demo-finita-proxmox" title="Permanent link">&para;</a></h2>
+<p>⚠️ <code>pct destroy</code> cancella il container e i suoi dati in modo definitivo.</p>
+<div class="highlight"><pre><span></span><code>pct<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="m">105</span><span class="w"> </span>--<span class="w"> </span>tailscale<span class="w"> </span>funnel<span class="w"> </span>reset
+pct<span class="w"> </span><span class="nb">exec</span><span class="w"> </span><span class="m">105</span><span class="w"> </span>--<span class="w"> </span>tailscale<span class="w"> </span><span class="nb">logout</span>
+pct<span class="w"> </span>stop<span class="w"> </span><span class="m">105</span>
+pct<span class="w"> </span>destroy<span class="w"> </span><span class="m">105</span>
+pct<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="m">102</span><span class="w"> </span>--memory<span class="w"> </span><span class="m">10230</span>
+</code></pre></div>
+<p>Infine si toglie il nodo <code>demo</code> dalla console di Tailscale, se compare ancora.</p>
+<hr />
+<div style="text-align: center; margin-top: 2rem;">
+  <img src="/assets/images/zeroerp-logo.png" alt="Zero ERP" width="80">
+  <br>
+  <strong>&copy; 2025-2026 Zero ERP</strong> <em><strong>&bull; powered by Tid &bull;</strong></em>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../../../..","features":["navigation.tabs","navigation.tabs.sticky","navigation.sections","navigation.expand","navigation.indexes"],"redirect":null,"search":"../../../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copiato","clipboard.copy":"Copia","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 altro in questa pagina","search.result.more.other":"# altri in questa pagina","search.result.none":"Nessun documento trovato","search.result.one":"1 documento trovato","search.result.other":"# documenti trovati","search.result.placeholder":"Scrivi per iniziare a cercare","search.result.term.missing":"Non presente","select.version":"Seleziona la versione"},"version":null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.3509a7a6.min.js"></script>
+      
+      
+        <script src="../../../../assets/javascripts/mermaid.min.js"></script>
+      
+    
+  </body>
+</html>
